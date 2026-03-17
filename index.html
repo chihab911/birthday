@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Joyeux Anniversaire ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  text-align: center;
+  font-family: Arial;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: white;
+}
+
+h1 {
+  margin-top: 15%;
+  font-size: 40px;
+}
+
+p {
+  font-size: 20px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  background: white;
+  color: #ff4b7d;
+  cursor: pointer;
+}
+
+.floating {
+  position: absolute;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(0);}
+  100% {transform: translateY(-100vh);}
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<h1>🎉 Joyeux Anniversaire mon amour 💖</h1>
+<p>Soudjoud, tu es la plus belle chose dans ma vie ❤️</p>
+
+<button onclick="surprise()">Clique ici 💌</button>
+
+<!-- music -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<script>
+// hearts & butterflies
+setInterval(() => {
+  let el = document.createElement("div");
+  el.className = "floating";
+
+  let items = ["❤️","🦋"];
+  el.innerHTML = items[Math.floor(Math.random()*items.length)];
+
+  el.style.left = Math.random()*100 + "vw";
+  el.style.fontSize = (Math.random()*20+15)+"px";
+
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),6000);
+},300);
+
+// confetti
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let pieces = Array.from({length:120}, () => ({
+  x: Math.random()*canvas.width,
+  y: Math.random()*canvas.height,
+  r: Math.random()*6+4,
+  d: Math.random()*100
+}));
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+  pieces.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+  });
+  update();
+}
+
+function update(){
+  pieces.forEach(p=>{
+    p.y += Math.cos(p.d)+1;
+    if(p.y>canvas.height) p.y=0;
+  });
+}
+
+setInterval(draw,20);
+
+// surprise message
+function surprise(){
+  alert("Je t’aime énormément Soudjoud ❤️🎂 Tu es toute ma vie 💖");
+}
+</script>
+
+</body>
+</html>
